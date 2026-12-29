@@ -1,0 +1,217 @@
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+@import './tokens.css';
+@import './header.css';
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+  --color-ground: var(--bg-ground);
+  --color-surface: var(--bg-surface);
+  --color-panel: var(--bg-panel);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--bg-ground);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-ground);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    overflow: visible;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text-start);
+    outline-offset: 3px;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-variant-numeric: slashed-zero tabular-nums;
+    font-feature-settings: 'zero' 1, 'tnum' 1;
+  }
+}
+
+.font-mono,
+.tabular-nums {
+  font-variant-numeric: slashed-zero tabular-nums;
+  font-feature-settings: 'zero' 1, 'tnum' 1;
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--shell-max);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+.display-safe {
+  overflow: visible;
+  padding-bottom: 0.08em;
+}
+
+.shadow-accent {
+  box-shadow: var(--shadow-accent);
+}
+
+.shadow-panel {
+  box-shadow: var(--shadow-panel);
+}
+
+.bg-hero-fallback {
+  background:
+    radial-gradient(
+      55% 48% at 50% 45%,
+      rgba(150, 49, 74, 0.14) 0%,
+      rgba(82, 23, 40, 0.1) 35%,
+      rgba(42, 12, 22, 0.07) 60%,
+      rgba(20, 20, 20, 0) 100%
+    ),
+    #141414;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom cursor hiding on fine pointers */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor *,
+  html.has-custom-cursor *::before,
+  html.has-custom-cursor *::after {
+    cursor: none !important;
+  }
+}
+
+@media (pointer: coarse) {
+  .kova-cursor {
+    display: none !important;
+  }
+}
+
+/* Scrollbar for case study slide-over modal */
+.kova-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) #1d1d1d;
+}
+
+.kova-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.kova-scroll::-webkit-scrollbar-track {
+  background: #1d1d1d;
+}
+
+.kova-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+}
+
+.kova-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Endless edge-to-edge client quote marquee (Pic 1) */
+@keyframes kova-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.kova-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kova-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.kova-marquee-wrap:hover .kova-marquee-track,
+.kova-marquee-wrap:focus-within .kova-marquee-track {
+  animation-play-state: paused;
+}
+
+.kova-marquee-fade-left {
+  background: linear-gradient(
+    to right,
+    #191919 0%,
+    rgba(25, 25, 25, 0.85) 30%,
+    rgba(25, 25, 25, 0.35) 65%,
+    rgba(25, 25, 25, 0) 100%
+  );
+}
+
+.kova-marquee-fade-right {
+  background: linear-gradient(
+    to left,
+    #191919 0%,
+    rgba(25, 25, 25, 0.85) 30%,
+    rgba(25, 25, 25, 0.35) 65%,
+    rgba(25, 25, 25, 0) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kova-marquee-wrap {
+    overflow-x: auto !important;
+  }
+  .kova-marquee-track {
+    animation: none !important;
+  }
+}
